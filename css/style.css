@@ -500,3 +500,7 @@ body.is-modal-open { overflow: hidden; }
   .problems-strip .chips::-webkit-scrollbar { display: none; }
   .problems-strip__label { white-space: normal; }
 }
+.btn--call { gap: 10px; }
+.btn--call svg { flex: none; }
+.hero__problem { margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(197,240,74,.12); border: 1px solid rgba(197,240,74,.45); color: var(--lime); font-weight: 700; font-size: 15px; }
+.chip.is-active { background: var(--lime); border-color: var(--lime); color: var(--bg); }

@@ -150,3 +150,27 @@
   badge(n === 1 ? 'Запис на виїзд на завтра відкрито' : 'Запис на виїзд на ' + names[d] + ' відкрито');
   x.textContent = 'Залиште заявку — передзвонимо ' + (open ? 'за 15 хвилин' : 'о ' + hours[d][0] + ':00');
 })();
+
+/* Кнопки проблем під першим екраном: обирають проблему у формі першого екрана (без спливаючого вікна) */
+(() => {
+  const form = document.getElementById('hero-form');
+  if (!form) return;
+  const note = document.getElementById('hero-problem');
+  const src = form.querySelector('[name="source"]');
+  document.querySelectorAll('.chip[data-problem]').forEach((chip) => {
+    chip.addEventListener('click', (e) => {
+      e.preventDefault();
+      const p = chip.dataset.problem;
+      document.querySelectorAll('.chip.is-active').forEach((c) => c.classList.remove('is-active'));
+      chip.classList.add('is-active');
+      src.value = 'Перший екран · ' + p;
+      note.textContent = 'Проблема: ' + p;
+      note.hidden = false;
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => form.querySelector('[name="phone"]').focus({ preventScroll: true }), 450);
+    });
+  });
+  form.addEventListener('submit', () => setTimeout(() => {
+    if (form.hidden) { document.querySelectorAll('.chip.is-active').forEach((c) => c.classList.remove('is-active')); }
+  }, 1500));
+})();
