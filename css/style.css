@@ -504,3 +504,7 @@ body.is-modal-open { overflow: hidden; }
 .btn--call svg { flex: none; }
 .hero__problem { margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(197,240,74,.12); border: 1px solid rgba(197,240,74,.45); color: var(--lime); font-weight: 700; font-size: 15px; }
 .chip.is-active { background: var(--lime); border-color: var(--lime); color: var(--bg); }
+/* Hero v3: без форми, відео на весь екран */
+.hero__layout { grid-template-columns: minmax(0, 1fr); }
+.hero__content { max-width: 680px; }
+.hero__content .hero__note { margin: 4px 0 0; font-size: 15px; color: var(--muted); }

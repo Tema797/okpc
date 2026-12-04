@@ -91,33 +91,10 @@
           <li><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><polyline points="4,10 8,14 16,5" fill="none" stroke="#C5F04A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Гарантія 3 місяці</li>
         </ul>
         <div class="btn-row">
-          <a href="tel:+380936411894" class="btn btn--primary btn--call"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Подзвонити <span class="nowrap">+380 93 641 18 94</span></a>
+          <a href="#form" class="btn btn--primary" data-modal="Перший екран · Замовити дзвінок" data-title="Замовити дзвінок" data-text="Залиште імʼя та телефон — передзвонимо за 15 хвилин у робочий час.">Замовити дзвінок</a>
           <a href="https://t.me/YOUR_USERNAME" target="_blank" rel="noopener" class="btn btn--ghost">Написати в Telegram</a>
         </div>
-      </div>
-      <div class="hero__formcard">
-        <div class="hero__formhead">
-          <div class="hero__formtitle">Залиште номер — передзвонимо за 15 хвилин</div>
-          <div class="hero__formsub">Виїзд і діагностика — 700 грн · Пн–Пт 9–19, Сб 10–16</div>
-        </div>
-        <form class="form js-lead" id="hero-form" novalidate>
-          <p class="hero__problem" id="hero-problem" hidden></p>
-          <label class="field">Ваше ім'я
-            <input type="text" name="name" autocomplete="name" placeholder="Наприклад, Олена" maxlength="80">
-          </label>
-          <label class="field">Телефон
-            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+380" required aria-describedby="hero-phone-error">
-            <span class="field__error" id="hero-phone-error" role="alert"></span>
-          </label>
-          <div class="hp" aria-hidden="true"><label>Не заповнюйте<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <input type="hidden" name="source" value="Перший екран · форма">
-          <button type="submit" class="btn btn--primary">Чекаю дзвінка</button>
-          <p class="form__note">Номер потрібен лише для зворотного дзвінка.</p>
-        </form>
-        <div class="thanks" hidden>
-          <div class="thanks__title">Дякуємо! Заявку отримано.</div>
-          <p class="lead">Передзвонимо за 15 хвилин у робочий час.</p>
-        </div>
+        <p class="hero__note">Виїзд і діагностика — 700 грн · <span class="nowrap">Пн–Пт 9–19, Сб 10–16</span></p>
       </div>
     </div>
   </div>
@@ -126,16 +103,16 @@
 <!-- ================= ПРОБЛЕМИ (смуга під першим екраном) ================= -->
 <section class="problems-strip" aria-label="Що сталося">
   <div class="container problems-strip__wrap">
-    <p class="problems-strip__label">Що сталося? Оберіть — і залиште номер у формі:</p>
+    <p class="problems-strip__label">Що сталося? Натисніть — передзвонимо:</p>
     <ul class="chips">
-            <li><a href="#hero-form" class="chip" data-problem="Не вмикається">Не вмикається</a></li>
-            <li><a href="#hero-form" class="chip" data-problem="Встановити Windows">Встановити Windows</a></li>
-            <li><a href="#hero-form" class="chip" data-problem="Зависає, довго думає">Зависає, довго думає</a></li>
-            <li><a href="#hero-form" class="chip" data-problem="Гріється, шумить">Гріється, шумить</a></li>
-            <li><a href="#hero-form" class="chip" data-problem="Віруси, реклама">Віруси, реклама</a></li>
-            <li><a href="#hero-form" class="chip" data-problem="Розбитий екран">Розбитий екран</a></li>
-            <li><a href="#hero-form" class="chip" data-problem="Не заряджається">Не заряджається</a></li>
-            <li><a href="#hero-form" class="chip" data-problem="Залили рідиною">Залили рідиною</a></li>
+            <li><a href="#form" class="chip" data-modal="Перший екран · Не вмикається" data-title="Не вмикається" data-text="Залиште номер — передзвонимо за 15 хвилин і назвемо ціну до ремонту.">Не вмикається</a></li>
+            <li><a href="#form" class="chip" data-modal="Перший екран · Встановити Windows" data-title="Встановити Windows" data-text="Залиште номер — передзвонимо за 15 хвилин і назвемо ціну до ремонту.">Встановити Windows</a></li>
+            <li><a href="#form" class="chip" data-modal="Перший екран · Зависає, довго думає" data-title="Зависає, довго думає" data-text="Залиште номер — передзвонимо за 15 хвилин і назвемо ціну до ремонту.">Зависає, довго думає</a></li>
+            <li><a href="#form" class="chip" data-modal="Перший екран · Гріється, шумить" data-title="Гріється, шумить" data-text="Залиште номер — передзвонимо за 15 хвилин і назвемо ціну до ремонту.">Гріється, шумить</a></li>
+            <li><a href="#form" class="chip" data-modal="Перший екран · Віруси, реклама" data-title="Віруси, реклама" data-text="Залиште номер — передзвонимо за 15 хвилин і назвемо ціну до ремонту.">Віруси, реклама</a></li>
+            <li><a href="#form" class="chip" data-modal="Перший екран · Розбитий екран" data-title="Розбитий екран" data-text="Залиште номер — передзвонимо за 15 хвилин і назвемо ціну до ремонту.">Розбитий екран</a></li>
+            <li><a href="#form" class="chip" data-modal="Перший екран · Не заряджається" data-title="Не заряджається" data-text="Залиште номер — передзвонимо за 15 хвилин і назвемо ціну до ремонту.">Не заряджається</a></li>
+            <li><a href="#form" class="chip" data-modal="Перший екран · Залили рідиною" data-title="Залили рідиною" data-text="Залиште номер — передзвонимо за 15 хвилин і назвемо ціну до ремонту.">Залили рідиною</a></li>
           </ul>
   </div>
 </section>
