@@ -44,24 +44,35 @@ exports.handler = async (event) => {
   const time = new Date().toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
   const text = [
-    '🔔 <b>НОВА ЗАЯВКА — ОК ПК</b>',
+    '⚡ <b>ОК ПК · НОВА ЗАЯВКА</b>',
     '',
-    `🛠 <b>Що потрібно: ${esc(item)}</b>`,
+    `<blockquote>🛠 <b>${esc(item)}</b></blockquote>`,
     '',
-    `👤 Ім'я: ${esc(name || '— не вказано')}`,
-    `📞 Телефон: ${esc(tel)}`,
-    `📍 Звідки: ${esc(where)}`,
+    `👤 <b>Ім'я:</b> ${esc(name || '— не вказано')}`,
+    `📞 <b>Телефон:</b> ${esc(tel)}`,
+    `📍 <b>Звідки:</b> ${esc(where)}`,
     `🕒 ${esc(time)}`,
     '',
     '➡️ <b>Передзвоніть клієнту</b>',
   ].join('\n');
+
+  // Кнопки під заявкою (Telegram дозволяє в кнопках лише https/tg-посилання, тому дзвінок — через номер у тексті)
+  const reply_markup = {
+    inline_keyboard: [
+      [{ text: '✅ Взяв у роботу', callback_data: 'take' }],
+      [
+        { text: '💬 WhatsApp', url: `https://wa.me/${tel.slice(1)}` },
+        { text: '✈️ Telegram', url: `https://t.me/${tel}` },
+      ],
+    ],
+  };
 
   const chats = String(TELEGRAM_CHAT_ID).split(',').map((s) => s.trim()).filter(Boolean);
   const results = await Promise.all(chats.map((chat_id) =>
     fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id, text, parse_mode: 'HTML', disable_web_page_preview: true }),
+      body: JSON.stringify({ chat_id, text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup }),
     }).then((r) => r.ok).catch(() => false)
   ));
   const ok = results.some(Boolean);
