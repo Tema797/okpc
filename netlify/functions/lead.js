@@ -1,21 +1,69 @@
-// Netlify Function: приймає заявку з форми і надсилає її в Telegram.
+// Netlify Function: приймає заявку з сайту ОК ПК і надсилає її в Telegram.
 // Потрібні змінні середовища в Netlify: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+// (можна кілька chat id через кому — заявка прийде всім).
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Звідки прийшла заявка (перша частина data-modal / source на сайті)
+const WHERE = [
+  [/^Перший екран · Замовити дзвінок/, 'Перший екран → кнопка «Замовити дзвінок»'],
+  [/^Перший екран/, 'Смуга «Що сталося?» під першим екраном'],
+  [/^Послуга/, 'Картка послуги → кнопка «Замовити»'],
+  [/^Для бізнесу/, 'Блок «Для бізнесу»'],
+  [/^Блекаут/, 'Блок «Блекаут»'],
+  [/^Виклик майстра · як працюємо/, 'Блок «Як ми працюємо» → «Викликати майстра»'],
+  [/^Форма внизу сторінки|^Форма на сайті/, 'Форма внизу сторінки'],
+];
+
+// Що саме потрібно клієнту — зрозумілою мовою
+const ITEM = {
+  'Замовити дзвінок': 'Передзвонити клієнту (запит дзвінка)',
+  'Загальна заявка': 'Загальна заявка — уточнити, що сталося',
+  'Виклик майстра': 'Виклик майстра',
+};
+
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Method Not Allowed' };
   let data;
   try { data = JSON.parse(event.body || '{}'); } catch { return { statusCode: 400, body: 'Bad JSON' }; }
   if (data.website) return { statusCode: 200, body: JSON.stringify({ ok: true }) }; // honeypot від спаму
+
   const name = String(data.name || '').trim().slice(0, 80);
   const phone = String(data.phone || '').trim().slice(0, 30);
-  const source = String(data.source || 'Форма на сайті').slice(0, 60);
-  if (phone.replace(/\D/g, '').length < 10) return { statusCode: 422, body: JSON.stringify({ ok: false, error: 'phone' }) };
+  const source = String(data.source || 'Форма внизу сторінки').slice(0, 120);
+  const rawItem = String(data.item || '').trim().slice(0, 120) || source.split(' · ').pop();
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 10) return { statusCode: 422, body: JSON.stringify({ ok: false, error: 'phone' }) };
+
   const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID } = process.env;
   if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return { statusCode: 500, body: JSON.stringify({ ok: false, error: 'config' }) };
-  const text = `🟢 Нова заявка — ОК ПК\n\n👤 Ім'я: ${name || '—'}\n📞 Телефон: ${phone}\n📍 Джерело: ${source}\n🕒 ${new Date().toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv' })}`;
-  const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text })
-  });
-  return { statusCode: res.ok ? 200 : 502, body: JSON.stringify({ ok: res.ok }) };
+
+  const where = (WHERE.find(([re]) => re.test(source)) || [null, source])[1];
+  const item = ITEM[rawItem] || rawItem;
+  const tel = '+' + (digits.length === 10 ? '38' + digits : digits);
+  const time = new Date().toLocaleString('uk-UA', { timeZone: 'Europe/Kyiv', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+  const text = [
+    '🔔 <b>НОВА ЗАЯВКА — ОК ПК</b>',
+    '',
+    `🛠 <b>Що потрібно: ${esc(item)}</b>`,
+    '',
+    `👤 Ім'я: ${esc(name || '— не вказано')}`,
+    `📞 Телефон: ${esc(tel)}`,
+    `📍 Звідки: ${esc(where)}`,
+    `🕒 ${esc(time)}`,
+    '',
+    '➡️ <b>Передзвоніть клієнту</b>',
+  ].join('\n');
+
+  const chats = String(TELEGRAM_CHAT_ID).split(',').map((s) => s.trim()).filter(Boolean);
+  const results = await Promise.all(chats.map((chat_id) =>
+    fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id, text, parse_mode: 'HTML', disable_web_page_preview: true }),
+    }).then((r) => r.ok).catch(() => false)
+  ));
+  const ok = results.some(Boolean);
+  return { statusCode: ok ? 200 : 502, body: JSON.stringify({ ok }) };
 };

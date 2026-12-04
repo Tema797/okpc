@@ -52,6 +52,8 @@
     const thanks = modal.querySelector('.thanks');
     form.hidden = false; thanks.hidden = true;
     form.querySelector('[name="source"]').value = trigger.dataset.modal || 'Виклик майстра';
+    const itemInput = form.querySelector('[name="item"]');
+    if (itemInput) itemInput.value = trigger.dataset.title || 'Виклик майстра';
     mTitle.textContent = trigger.dataset.title || defTitle;
     mText.textContent = trigger.dataset.text || defText;
     lastFocus = trigger;
