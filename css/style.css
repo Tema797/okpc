@@ -508,3 +508,8 @@ body.is-modal-open { overflow: hidden; }
 .hero__layout { grid-template-columns: minmax(0, 1fr); }
 .hero__content { max-width: 680px; }
 .hero__content .hero__note { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+.hero__price { display: inline-flex; align-items: center; gap: 16px; align-self: flex-start; padding: 12px 20px 12px 14px; border-radius: 16px; background: rgba(197,240,74,.10); border: 1px solid rgba(197,240,74,.45); }
+.hero__price-num { padding: 8px 14px; border-radius: 10px; background: var(--lime); color: var(--bg); font: 800 22px/1 var(--font-head); white-space: nowrap; }
+.hero__price-text { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--muted); line-height: 1.35; }
+.hero__price-text b { color: var(--text); font-size: 16px; }
+@media (max-width: 600px) { .hero__price { gap: 12px; padding: 10px 14px 10px 10px; } .hero__price-num { font-size: 18px; padding: 8px 10px; } .hero__price-text b { font-size: 15px; } .hero__price-text { font-size: 13px; } }
