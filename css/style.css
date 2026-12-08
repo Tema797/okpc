@@ -93,7 +93,8 @@ h1, h2, h3, p { margin: 0; }
 .header__actions { display: flex; align-items: center; gap: 16px; }
 .header__contact { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
 .header__phone { color: var(--text); font-weight: 800; font-size: 18px; text-decoration: none; }
-.header__hours { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.header__hours { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.hsched { color: var(--text); }
 .hstat { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 7px; border-radius: 999px; background: rgba(197,240,74,.12); color: var(--lime); font-size: 13px; }
 .hstat b { font-weight: 800; } .hstat .hs { display: none; }
 .hstat i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 rgba(197,240,74,.6); animation: hpulse 2s infinite; }
@@ -271,7 +272,7 @@ h1, h2, h3, p { margin: 0; }
   .cards-3 { grid-template-columns: 1fr; gap: 12px; }
   .nav, .header__phone, .hsched { display: none; }
   .header__contact { margin-right: 2px; }
-  .hstat { font-size: 12px; padding: 3px 8px 3px 6px; } .hstat .hl { display: none; } .hstat .hs { display: inline; }
+  .header__contact { display: none; }
   .header__call { display: inline-flex; }
   .mbar { display: flex; }
   .btn { width: 100%; }
@@ -522,3 +523,12 @@ body.is-modal-open { overflow: hidden; }
 .hero__price-text { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--muted); line-height: 1.35; }
 .hero__price-text b { color: var(--text); font-size: 16px; }
 @media (max-width: 600px) { .hero__price { gap: 12px; padding: 10px 14px 10px 10px; } .hero__price-num { font-size: 18px; padding: 8px 10px; } .hero__price-text b { font-size: 15px; } .hero__price-text { font-size: 13px; } }
+
+/* Смуга з графіком під шапкою (тільки телефон) */
+.hbar { display: none; }
+@media (max-width: 960px) {
+  .hbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 20px; border-top: 1px solid #1B1E23; background: #0D0F12; font-size: 13px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+  .hbar__sched b { color: var(--text); font-weight: 800; }
+  .hbar .hstat { font-size: 12px; padding: 3px 9px 3px 7px; }
+}
+@media (max-width: 374px) { .hbar { padding: 7px 14px; font-size: 12px; } .hbar .hstat .hl { display: none; } .hbar .hstat .hs { display: inline; } }
