@@ -13,8 +13,18 @@ const api = (method, body) =>
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: '' };
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
+
+  // Одноразове підключення вебхука: POST з заголовком x-setup-key = TELEGRAM_WEBHOOK_SECRET
+  const setupKey = event.headers['x-setup-key'];
+  if (setupKey) {
+    if (!secret || setupKey !== secret) return { statusCode: 403, body: '' };
+    const url = `https://${event.headers.host}/.netlify/functions/tg-hook`;
+    const r = await api('setWebhook', { url, secret_token: secret, allowed_updates: ['message', 'callback_query'] });
+    return { statusCode: 200, body: JSON.stringify(await r.json()) };
+  }
+
   const got = event.headers['x-telegram-bot-api-secret-token'];
-  if (secret && got !== secret) return { statusCode: 403, body: '' };
+  if (!secret || got !== secret) return { statusCode: 403, body: '' };
 
   let upd;
   try { upd = JSON.parse(event.body || '{}'); } catch { return { statusCode: 200, body: '' }; }
