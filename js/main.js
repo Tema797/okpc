@@ -101,6 +101,7 @@
           body: JSON.stringify(Object.fromEntries(new FormData(form)))
         });
         if (!res.ok) throw new Error('send');
+        try { const fd = new FormData(form); window.okpcLead && window.okpcLead(fd.get('item') || '', fd.get('source') || ''); } catch (e) {}
         form.reset(); form.hidden = true; thanks.hidden = false;
       } catch {
         err.textContent = 'Не вдалося надіслати. Зателефонуйте нам або напишіть у Telegram.';
@@ -191,4 +192,20 @@
   form.addEventListener('submit', () => setTimeout(() => {
     if (form.hidden) { document.querySelectorAll('.chip.is-active').forEach((c) => c.classList.remove('is-active')); }
   }, 1500));
+})();
+
+/* Аналітика: дзвінки, месенджери, заявки → події GA4 */
+(() => {
+  const ev = (name, params) => { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.getAttribute('href');
+    const place = (a.closest('header') && 'шапка') || (a.closest('.mbar') && 'нижня панель') || (a.closest('footer') && 'підвал') || (a.closest('.hero') && 'перший екран') || 'сторінка';
+    if (h.startsWith('tel:')) ev('click_phone', { place });
+    else if (h.includes('t.me/')) ev('click_telegram', { place });
+    else if (h.startsWith('viber:')) ev('click_viber', { place });
+    else if (h.includes('wa.me/')) ev('click_whatsapp', { place });
+  }, true);
+  window.okpcLead = (item, source) => ev('generate_lead', { item, source, currency: 'UAH', value: 700 });
 })();
