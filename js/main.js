@@ -153,6 +153,24 @@
   x.textContent = 'Залиште заявку — передзвонимо ' + (open ? 'за 15 хвилин' : 'о ' + hours[d][0] + ':00');
 })();
 
+/* Статус у шапці: «Працюємо до 19:00» / «Зачинено · з 9:00» */
+(() => {
+  const el = document.getElementById('hdr-status');
+  if (!el) return;
+  let now;
+  try { now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Kyiv' })); } catch (e) { now = new Date(); }
+  const day = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
+  const hours = { 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [10, 16] };
+  const b = el.querySelector('b');
+  const set = (long, short) => { b.innerHTML = '<span class="hl">' + long + '</span><span class="hs">' + short + '</span>'; };
+  if (hours[day] && h >= hours[day][0] && h < hours[day][1]) { set('Працюємо до ' + hours[day][1] + ':00', 'до ' + hours[day][1] + ':00'); return; }
+  el.classList.add('is-closed');
+  let d = day, n = 0;
+  if (!(hours[day] && h < hours[day][0])) { d = (day + 1) % 7; n = 1; while (!hours[d]) { d = (d + 1) % 7; n++; } }
+  const names = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  set('Зачинено · ' + (n === 0 ? 'з ' : n === 1 ? 'завтра з ' : names[d] + ' з ') + hours[d][0] + ':00', (n === 0 ? 'з ' : n === 1 ? 'з ' : names[d] + ' ') + hours[d][0] + ':00');
+})();
+
 /* Кнопки проблем під першим екраном: обирають проблему у формі першого екрана (без спливаючого вікна) */
 (() => {
   const form = document.getElementById('hero-form');
