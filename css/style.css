@@ -550,3 +550,44 @@ body.is-modal-open { overflow: hidden; }
   .about__bg img { object-position: 30% 50%; }
   .about__bg::after { background: linear-gradient(180deg, rgba(7,8,10,.1) 0%, rgba(7,8,10,.25) 45%, rgba(7,8,10,1) 100%); }
 }
+
+/* ---------- Ритм відступів і дрібні правки (аудит 09.12) ---------- */
+@media (max-width: 960px) { .section--flush-top { padding-top: 0; } }
+/* Картка «Інша поломка» закриває сітку послуг */
+.svc--cta { background: linear-gradient(160deg, rgba(197,240,74,.10), rgba(17,19,22,1) 60%); border-color: rgba(197,240,74,.45); }
+.svc--cta .svc__body { justify-content: center; gap: 12px; height: 100%; }
+.svc--cta .svc__btn { margin-top: 8px !important; align-self: flex-start; width: auto; padding-left: 28px; padding-right: 28px; }
+@media (min-width: 961px) { .svc--cta { grid-column: span 2; } .svc--cta .svc__body { padding: 40px; } .svc--cta .svc__title { font-size: 26px; } }
+/* Факти в «Про нас» на телефоні — рядками, без тісних колонок */
+@media (max-width: 600px) {
+  .facts { grid-template-columns: 1fr; gap: 8px; }
+  .fact { display: flex; align-items: baseline; gap: 12px; padding: 14px 16px; }
+  .fact__label { margin-top: 0; }
+}
+/* Кнопки месенджерів біля форми — в один ряд на телефоні */
+@media (max-width: 960px) {
+  .btn-row--msg { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
+  .btn-row--msg .btn { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; }
+}
+/* Посилання в підвалі — зручна зона натискання (≥ 32px) */
+.footer__col { gap: 4px; }
+.footer__col > a:not(.logo), .footer__col > span:not(.footer__title) { padding: 4px 0; }
+.footer__col .footer__title { margin-bottom: 4px; }
+.footer__col .footer__about { margin-top: 8px; }
+.footer__copy { color: #8D939B; }
+.svc--cta .svc__text { flex: 0 0 auto; max-width: 520px; }
+
+/* ---------- Планшет 601–960: використовуємо ширину ---------- */
+@media (min-width: 601px) and (max-width: 960px) {
+  .stats .cards-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats .stat--wide { grid-column: auto; }
+  .cards-3:not(.facts) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .btn-row { flex-direction: row; }
+  .btn-row .btn { width: auto; flex: 1 1 0; }
+  .band__cta .btn { width: auto; }
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer__grid > .footer__col:first-child { grid-column: 1 / -1; }
+  .footer__grid > .footer__col { grid-column: auto; }
+  .footer__copy { grid-column: 1 / -1; }
+}
