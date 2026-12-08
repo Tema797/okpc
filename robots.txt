@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://YOUR-DOMAIN.com.ua/sitemap.xml
+Sitemap: https://ok-pc.in.ua/sitemap.xml
