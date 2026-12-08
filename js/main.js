@@ -54,12 +54,18 @@
     form.querySelector('[name="source"]').value = trigger.dataset.modal || 'Виклик майстра';
     const itemInput = form.querySelector('[name="item"]');
     if (itemInput) itemInput.value = trigger.dataset.title || 'Виклик майстра';
+    const prob = form.querySelector('.field--problem');
+    if (prob) {
+      const on = 'describe' in trigger.dataset;
+      prob.hidden = !on;
+      const ta = prob.querySelector('textarea'); ta.disabled = !on; ta.value = '';
+    }
     mTitle.textContent = trigger.dataset.title || defTitle;
     mText.textContent = trigger.dataset.text || defText;
     lastFocus = trigger;
     modal.showModal();
     document.body.classList.add('is-modal-open');
-    setTimeout(() => form.querySelector('[name="name"]').focus(), 50);
+    setTimeout(() => form.querySelector('describe' in trigger.dataset ? '[name="problem"]' : '[name="name"]').focus(), 50);
     return true;
   };
   const closeModal = () => { if (modal && modal.open) modal.close(); };

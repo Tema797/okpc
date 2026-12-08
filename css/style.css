@@ -226,7 +226,10 @@ h1, h2, h3, p { margin: 0; }
 .form { display: flex; flex-direction: column; gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; color: var(--text-2); }
 .field input { min-height: 56px; padding: 0 18px; border-radius: var(--radius-btn); border: 1px solid var(--line-2); background: var(--bg); color: var(--text); font: 500 18px/1 var(--font-body); }
-.field input:focus { border-color: var(--lime); outline: none; }
+.field input:focus, .field textarea:focus { border-color: var(--lime); outline: none; }
+.field textarea { min-height: 96px; padding: 14px 18px; border-radius: var(--radius-btn); border: 1px solid var(--line-2); background: var(--bg); color: var(--text); font: 500 16px/1.45 var(--font-body); resize: vertical; }
+.field__head { display: flex; align-items: baseline; gap: 8px; }
+.field__opt { font-weight: 500; color: var(--muted-2); font-size: 13px; }
 .field input[aria-invalid="true"] { border-color: #FF6B6B; }
 .field__error { font-size: 13px; color: #FF8A8A; min-height: 0; }
 .form__note { font-size: 13px; color: var(--muted-2); }

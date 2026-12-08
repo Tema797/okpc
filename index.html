@@ -307,7 +307,7 @@
           <div class="eyebrow">Інша поломка</div>
           <h3 class="svc__title">Не знайшли свою проблему?</h3>
           <p class="svc__text">Опишіть, що сталося, — назвемо фіксовану ціну ще до виїзду. Ремонтуємо будь-які ноутбуки й ПК.</p>
-          <a href="#form" class="btn btn--primary svc__btn" data-modal="Послуга · Інша проблема" data-title="Інша проблема" data-text="Опишіть коротко, що сталося, — передзвонимо і назвемо ціну.">Описати проблему</a>
+          <a href="#form" class="btn btn--primary svc__btn" data-modal="Послуга · Інша проблема" data-title="Інша проблема" data-describe data-text="Опишіть коротко, що сталося, і залиште телефон — передзвонимо й назвемо ціну до виїзду.">Описати проблему</a>
         </div>
       </article>
     </div>
@@ -472,6 +472,9 @@
       <h2 class="modal__title" id="modal-title">Виклик майстра</h2>
       <p class="modal__text" id="modal-text">Залиште імʼя та телефон — у робочий час передзвонимо за 15 хвилин і домовимось про зручний час.</p>
       <form class="form js-lead" novalidate>
+                <label class="field field--problem" hidden><span class="field__head">Що сталося? <span class="field__opt">необовʼязково</span></span>
+          <textarea name="problem" rows="3" maxlength="500" placeholder="Наприклад: ноутбук Lenovo вимикається через 10 хвилин роботи" disabled></textarea>
+        </label>
         <label class="field">Ваше імʼя
           <input type="text" name="name" autocomplete="name" placeholder="Наприклад, Олена" maxlength="80">
         </label>

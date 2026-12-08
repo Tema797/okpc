@@ -30,6 +30,7 @@ exports.handler = async (event) => {
 
   const name = String(data.name || '').trim().slice(0, 80);
   const phone = String(data.phone || '').trim().slice(0, 30);
+  const problem = String(data.problem || '').trim().replace(/\s+/g, ' ').slice(0, 500);
   const source = String(data.source || 'Форма внизу сторінки').slice(0, 120);
   const rawItem = String(data.item || '').trim().slice(0, 120) || source.split(' · ').pop();
   const digits = phone.replace(/\D/g, '');
@@ -46,7 +47,7 @@ exports.handler = async (event) => {
   const text = [
     '⚡ <b>ОК ПК · НОВА ЗАЯВКА</b>',
     '',
-    `<blockquote>🛠 <b>${esc(item)}</b></blockquote>`,
+    `<blockquote>🛠 <b>${esc(item)}</b>${problem ? `\n💬 ${esc(problem)}` : ''}</blockquote>`,
     '',
     `👤 <b>Ім'я:</b> ${esc(name || '— не вказано')}`,
     `📞 <b>Телефон:</b> ${esc(tel)}`,
