@@ -547,7 +547,6 @@ body.is-modal-open { overflow: hidden; }
               linear-gradient(0deg, rgba(7,8,10,.75) 0%, rgba(7,8,10,0) 22%, rgba(7,8,10,0) 82%, rgba(7,8,10,.6) 100%); }
 .about .fact { background: rgba(17,19,22,.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 @media (max-width: 960px) {
-  .about__spacer { display: none; }
   .about { padding-top: 300px; }
   .about__bg { bottom: auto; height: 460px; }
   .about__bg img { object-position: 30% 50%; }
@@ -594,3 +593,5 @@ body.is-modal-open { overflow: hidden; }
   .footer__grid > .footer__col { grid-column: auto; }
   .footer__copy { grid-column: 1 / -1; }
 }
+
+@media (min-width: 961px) { .about__text { grid-column: 6 / span 7; } }
