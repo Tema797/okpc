@@ -211,6 +211,7 @@
     if (h.startsWith('tel:')) ev('click_phone', { place });
     else if (h.includes('t.me/')) ev('click_telegram', { place });
     else if (h.startsWith('viber:')) ev('click_viber', { place });
+    else if (h.includes('instagram.com')) ev('click_instagram', { place });
     else if (h.includes('wa.me/')) ev('click_whatsapp', { place });
   }, true);
   window.okpcLead = (item, source) => ev('generate_lead', { item, source, currency: 'UAH', value: 700 });
