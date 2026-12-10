@@ -22,7 +22,7 @@ const ITEM = {
   'Виклик майстра': 'Виклик майстра',
 };
 
-exports.handler = async (event) => {
+const handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Method Not Allowed' };
   let data;
   try { data = JSON.parse(event.body || '{}'); } catch { return { statusCode: 400, body: 'Bad JSON' }; }
@@ -78,4 +78,19 @@ exports.handler = async (event) => {
   ));
   const ok = results.some(Boolean);
   return { statusCode: ok ? 200 : 502, body: JSON.stringify({ ok }) };
+};
+
+// Сайт живе на Хостинг Україна (ok-pc.in.ua), а ця функція — на Netlify, тому дозволяємо запити з домену сайту.
+const ALLOWED = ['https://ok-pc.in.ua', 'https://www.ok-pc.in.ua'];
+exports.handler = async (event) => {
+  const origin = (event.headers && (event.headers.origin || event.headers.Origin)) || '';
+  const cors = {
+    'Access-Control-Allow-Origin': ALLOWED.includes(origin) ? origin : ALLOWED[0],
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Vary': 'Origin',
+  };
+  if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: cors, body: '' };
+  const r = await handler(event);
+  return { ...r, headers: { ...(r.headers || {}), ...cors } };
 };

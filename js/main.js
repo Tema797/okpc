@@ -101,7 +101,7 @@
       }
       btn.disabled = true; btn.textContent = 'Надсилаємо…';
       try {
-        const res = await fetch('/.netlify/functions/lead', {
+        const res = await fetch('https://okpc-ueb6.netlify.app/.netlify/functions/lead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(Object.fromEntries(new FormData(form)))

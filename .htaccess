@@ -1,0 +1,27 @@
+# ОК ПК — налаштування для Хостинг Україна (Apache)
+RewriteEngine On
+# Завжди https і без www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://ok-pc.in.ua%{REQUEST_URI} [L,R=301]
+# Службові файли не віддаємо
+RewriteRule ^(README\.md|netlify\.toml|netlify/.*|\.git.*)$ - [R=404,L]
+ErrorDocument 404 /404.html
+Options -Indexes
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|jpeg|png|webp|svg|ico|mp4|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/manifest+json
+</IfModule>
+AddType video/mp4 .mp4
+AddType application/manifest+json .webmanifest
