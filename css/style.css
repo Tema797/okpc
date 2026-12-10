@@ -595,3 +595,11 @@ body.is-modal-open { overflow: hidden; }
 }
 
 @media (min-width: 961px) { .about__text { grid-column: 6 / span 7; } }
+
+/* Месенджери біля форми: на десктопі — текст, нижче — іконки */
+.btn-row--msg .msg-ic { display: none; flex: none; }
+@media (max-width: 960px) {
+  .btn-row--msg .btn { height: 56px; padding: 0; justify-content: center; }
+  .btn-row--msg .msg-ic { display: block; width: 24px; height: 24px; }
+  .btn-row--msg .msg-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
